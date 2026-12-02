@@ -5,6 +5,22 @@ Change history for XBlock
 Unreleased
 ----------
 
+* Fixed ``webob_to_django_response`` dropping all but the last ``Set-Cookie``
+  header; they are now loaded into the Django response's cookie jar so every
+  cookie is sent to the client.
+* Removed ``threading.RLock`` from ``Mixologist``'s class cache to make it safe
+  for ASGI/async deployments. ``dict.setdefault()`` atomicity (via CPython's GIL)
+  provides equivalent thread safety without blocking the event loop.
+  Relates to `openedx/openedx-platform#38680 <https://github.com/openedx/openedx-platform/issues/38680>`_.
+* Deprecated ``ObjectAggregator`` from ``xblock.runtime``; it had no production
+  callers and will be removed in a future major release.
+
+6.2.0 - 2026-06-09
+------------------
+
+* Migrated web_fragments into XBlock's project. You should remove web_fragments as a separate dependency if you
+  currently depend on it directly.
+
 5.3.0 - 2025-12-19
 ------------------
 
